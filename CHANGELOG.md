@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Docs: the browser bundle is rebuilt against Core 0.12 (the checked-in one
+  still rounded 65 to 60 at the tens and returned a bare BigInt from
+  `floor()`), is built without identifier minification (Bun renames classes
+  even with `keepNames`, which broke `new Rational(q.floor())` and
+  `q.add(q.floor())` in the browser), and the docs build now runs every code
+  box against the emitted bundle after a mixed Integer/Rational check. Found
+  by the external QA review.
+
 - Money rounding is built on Core 0.12's `rounding()`: `round`, `format` and
   every `rounding` option now also take any Core mode name (`half-odd`,
   `toward-zero`, ...), a Core rounder, or your own function given
