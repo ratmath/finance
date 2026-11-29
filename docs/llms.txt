@@ -2,7 +2,7 @@
 
 > The mathematics of finance for RatMath: exact money, time value, loans, bonds, scenarios, uncertain inputs and repeated runs, portfolios, options and life contingencies. Part of the RatMath Shelf; numbers come from @ratmath/core (a peer dependency). ESM: `import * as finance from "@ratmath/finance"`.
 
-Built from 0.2.0, commit a406eba plus uncommitted changes. `file:line` is relative to the package root (also node_modules/@ratmath/finance/); on GitHub: https://github.com/ratmath/finance/blob/a406eba/<file>#L<line>. Docs pages are under https://ratmath.com/finance/. Full types: index.d.ts.
+Built from 0.2.0, commit d4dcfe8. `file:line` is relative to the package root (also node_modules/@ratmath/finance/); on GitHub: https://github.com/ratmath/finance/blob/d4dcfe8/<file>#L<line>. Docs pages are under https://ratmath.com/finance/. Full types: index.d.ts.
 
 Types: `type Amount = Rational | bigint | number | string`; `type Certified = Rational | RationalInterval`; `type Rounding = RoundingRule | number | RoundingMode | boolean | "none" | null`; `type DateLike = CalendarDate | string | [number, number, number]`; `type DayCount = "30/360" | "30E/360" | "actual/360" | "actual/365" | "actual/actual"`; `type Flows = Amount[] | { t?: Amount; amount: Amount }[]`; `type DatedFlows = { date: DateLike; amount: Amount }[]`; `type DepreciationMethod = "straight-line" | "declining-balance" | "sum-of-years-digits" | "units-of-production"`; `type When = number | string`
 

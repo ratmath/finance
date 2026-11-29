@@ -1,6 +1,6 @@
 # @ratmath/finance 0.2.0: full documentation
 
-> The mathematics of finance for RatMath: exact money, time value, loans, bonds, scenarios, uncertain inputs and repeated runs, portfolios, options and life contingencies. From https://ratmath.com/finance/, commit a406eba. Each page ends with a runnable example; in it, PRINT(...) prints.
+> The mathematics of finance for RatMath: exact money, time value, loans, bonds, scenarios, uncertain inputs and repeated runs, portfolios, options and life contingencies. From https://ratmath.com/finance/, commit d4dcfe8. Each page ends with a runnable example; in it, PRINT(...) prints.
 
 
 ---
