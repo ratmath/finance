@@ -1,8 +1,8 @@
 // Shared page furniture for the finance docs: the contents column, the theme
 // switch and the code boxes. Add each topic page to PAGES as it is written.
 
-import * as A from "./finance.js?v=2ac1df5f86";
-import { mountRunboxes } from "./runbox.js?v=2ac1df5f86";
+import * as A from "./finance.js?v=03dec75c49";
+import { mountRunboxes } from "./runbox.js?v=03dec75c49";
 
 export { A };
 
