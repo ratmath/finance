@@ -2,7 +2,7 @@
 // payments, interest-only periods, balloons and changes of rate; comparing
 // and refinancing; revolving credit. Every row is exact to the cent and the
 // last payment is whatever clears the balance, shown as such.
-import { Rational, RationalInterval } from "@ratmath/core";
+import { Integer, Rational, RationalInterval } from "@ratmath/core";
 import { refuse, amount, ZERO, ONE, Q, rounder, power, format } from "./money.js";
 import { tvm } from "./tvm.js";
 
@@ -43,7 +43,15 @@ export function loan({ principal, rate, periods, periodsPerYear = 12, payment, r
   wholeNumber(interestOnly, "interestOnly");
   if (n !== null && interestOnly >= n) refuse("bad-loan", "the interest-only periods must end before the loan does");
   const changes = new Map(rateChanges.map((c) => [wholeNumber(c.from, "a rate change's period"), amount(c.rate).divide(m)]));
-  const extraAt = typeof extra === "function" ? (k, b) => amount(extra(k, b) ?? 0) : extra !== null && typeof extra === "object" && !(extra instanceof Rational) ? (k) => amount(extra[k] ?? 0) : () => amount(extra);
+  const scheduleExtra = extra !== null && typeof extra === "object" &&
+    !(extra instanceof Rational || extra instanceof Integer);
+  if (scheduleExtra && (![Object.prototype, null].includes(Object.getPrototypeOf(extra)) ||
+      Reflect.ownKeys(extra).some((k) => typeof k !== "string" || !/^[1-9]\d*$/.test(k) || !Number.isSafeInteger(Number(k))))) {
+    refuse("bad-extra", "an extra payment schedule must use positive integer periods");
+  }
+  const extraAt = typeof extra === "function" ? (k, b) => amount(extra(k, b) ?? 0)
+    : scheduleExtra ? (k) => Object.hasOwn(extra, k) ? amount(extra[k]) : ZERO
+    : () => amount(extra);
   const fixed = payment === undefined ? null : r(amount(payment));
   let i = amount(rate).divide(m);
   let balance = P;
@@ -142,7 +150,7 @@ export function revolving({ balance, rate, periodsPerYear = 12, payment, purchas
   let B = amount(balance);
   const buy = typeof purchases === "function" ? (k) => amount(purchases(k) ?? 0) : () => amount(purchases);
   const due = (b) => {
-    if (payment !== null && typeof payment === "object" && !(payment instanceof Rational)) {
+    if (payment !== null && typeof payment === "object" && !(payment instanceof Rational || payment instanceof Integer)) {
       const pct = r(b.multiply(amount(payment.percent ?? 0)));
       const floor = amount(payment.minimum ?? 0);
       return pct.compareTo(floor) >= 0 ? pct : floor;
@@ -157,7 +165,7 @@ export function revolving({ balance, rate, periodsPerYear = 12, payment, purchas
     const pay = min(due(owed), owed);
     const bought = buy(k);
     const next = owed.subtract(pay).add(bought);
-    if (!pos(pay.subtract(interest).subtract(bought)) && k > 1 && next.compareTo(schedule[schedule.length - 1].balance) >= 0 && typeof purchases !== "function" && !(payment !== null && typeof payment === "object")) refuse("never-repaid", `a payment of ${format(pay)} does not cover the interest of ${format(interest)}${pos(bought) ? " and the new purchases" : ""}, so the balance never falls`);
+    if (!pos(pay.subtract(interest).subtract(bought)) && k > 1 && next.compareTo(schedule[schedule.length - 1].balance) >= 0 && typeof purchases !== "function" && !(payment !== null && typeof payment === "object" && !(payment instanceof Rational || payment instanceof Integer))) refuse("never-repaid", `a payment of ${format(pay)} does not cover the interest of ${format(interest)}${pos(bought) ? " and the new purchases" : ""}, so the balance never falls`);
     schedule.push({ period: k, interest, payment: pay, purchases: bought, balance: next });
     B = next;
   }

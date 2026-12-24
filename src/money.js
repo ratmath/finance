@@ -2,7 +2,7 @@
 // unless a rounding rule is named, and then the rule says how. Also here:
 // calendar dates and day-count conventions, and the certified power that
 // the rest of the package uses when an exponent is not a whole number.
-import { Rational, RationalInterval, ROUNDING_MODES, isRoundingMode, rounding } from "@ratmath/core";
+import { Integer, Rational, RationalInterval, ROUNDING_MODES, isRoundingMode, rounding } from "@ratmath/core";
 import { enclose } from "@ratmath/analytic";
 
 export class FinanceError extends Error {
@@ -28,6 +28,7 @@ export const Q = (n, d = 1) => new Rational(BigInt(n), BigInt(d));
  */
 export function amount(x) {
   if (x instanceof Rational) return x;
+  if (x instanceof Integer) return new Rational(x.value);
   if (typeof x === "bigint") return new Rational(x);
   if (typeof x === "number") {
     if (Number.isSafeInteger(x)) return new Rational(BigInt(x));

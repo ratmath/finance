@@ -1,5 +1,5 @@
 import { expect, test, describe } from "bun:test";
-import { Rational, RationalInterval } from "@ratmath/core";
+import { R, Rational, RationalInterval } from "@ratmath/core";
 import { loan, levelPayment, compareLoans, refinance, revolving, loanAPR, npv, xnpv, irr, xirr, mirr, payback, realValue, nominalValue, depreciation, taxSchedule, show, FinanceError } from "../index.js";
 
 const q = (s) => new Rational(s);
@@ -166,4 +166,16 @@ describe("cash flows", () => {
     expect(t.on(0).tax.toString()).toBe("0");
     expect(code(() => taxSchedule([{ upTo: 10, rate: "10%" }]))).toBe("bad-brackets");
   });
+});
+
+test("tagged integers are amounts, including scheduled and recurring payments", () => {
+  const spec = { principal: R`120`, rate: R`0`, periods: 12 };
+  for (const extra of [10, "10", 10n, R`10`, q(10), () => R`10`]) {
+    const result = loan({ ...spec, extra });
+    expect(result.periods).toBe(6);
+    expect(String(result.totals.extra)).toBe("60");
+  }
+  expect(String(loan({ ...spec, extra: { 1: R`10` } }).totals.extra)).toBe("10");
+  expect(revolving({ balance: 120, rate: 0, payment: R`10` }).periods).toBe(12);
+  for (const extra of [new Map(), { now: 10 }, { 0: 2 }]) expect(() => loan({ ...spec, extra })).toThrow(/periods/);
 });

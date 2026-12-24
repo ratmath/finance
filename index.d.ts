@@ -1,5 +1,5 @@
 // Type declarations for @ratmath/finance.
-import type { Rational, RationalInterval } from "@ratmath/core";
+import type { Integer, Rational, RationalInterval } from "@ratmath/core";
 
 export interface PlannedPhase {
   phase: number;
@@ -15,7 +15,7 @@ export class FinanceError extends Error {
 }
 
 /** An exact amount or rate: a whole number, a bigint, a Rational, or a string such as "1234.56", "$1,234.56", "7/8" or "4.5%". A JavaScript number that is not whole is refused. */
-export type Amount = Rational | bigint | number | string;
+export type Amount = Integer | Rational | bigint | number | string;
 /** Exact when it can be, otherwise an interval proven to contain the value. */
 export type Certified = Rational | RationalInterval;
 /** Finance's names plus every Core rounding mode name, or a Core rounder or your own function returning floor or ceil. */

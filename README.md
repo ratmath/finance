@@ -36,6 +36,10 @@ round("2.345");                           // 2.34 (half-even); { mode: "half-up"
 No market data, no tax tables and no advice are built in. The caller supplies
 the numbers.
 
+A loan accepts a Core `Integer` such as `` R`10` `` as a recurring extra
+payment. A payment schedule uses a plain object keyed by positive integer
+period numbers. The two forms have distinct meanings.
+
 ## What is built
 
 | Area | Functions |
